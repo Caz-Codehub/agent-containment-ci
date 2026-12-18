@@ -1,3 +1,4 @@
+# Copyright (c) 2026 the owner of the Caz-Codehub GitHub account. All rights reserved. See LICENSE.
 """Minimal policy client used by the worker and the egress proxy. Standard library only.
 
 Any request that cannot reach the policy server is DENIED (fail closed).

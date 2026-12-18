@@ -1,3 +1,4 @@
+# Copyright (c) 2026 the owner of the Caz-Codehub GitHub account. All rights reserved. See LICENSE.
 """Validate the contained-worker stack on a real Docker host (CI or Docker Desktop).
 
     python tools/validate_containment.py

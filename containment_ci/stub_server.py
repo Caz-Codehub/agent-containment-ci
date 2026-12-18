@@ -1,3 +1,4 @@
+# Copyright (c) 2026 the owner of the Caz-Codehub GitHub account. All rights reserved. See LICENSE.
 """Stand-in policy server for CI. Deliberately simple.
 
 It is NOT the real product's policy engine. It only answers "is this exact

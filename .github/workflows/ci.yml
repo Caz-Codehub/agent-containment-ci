@@ -21,9 +21,10 @@ jobs:
         with: { python-version: "3.12" }
       - run: docker version && docker compose version
       - run: python tools/validate_containment.py
+      - run: python tools/validate_kill_switch.py
       - if: always()
         uses: actions/upload-artifact@v4
         with:
           name: containment-receipt
-          path: artifacts/containment_receipt.json
+          path: artifacts/*.json
           if-no-files-found: ignore

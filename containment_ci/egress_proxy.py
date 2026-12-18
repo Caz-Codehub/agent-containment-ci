@@ -1,3 +1,4 @@
+# Copyright (c) 2026 the owner of the Caz-Codehub GitHub account. All rights reserved. See LICENSE.
 """Egress gatekeeper: the only network path out of a contained worker.
 
 The worker sits on an internal-only Docker network. Its sole route out is this

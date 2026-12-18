@@ -1,3 +1,4 @@
+# Copyright (c) 2026 the owner of the Caz-Codehub GitHub account. All rights reserved. See LICENSE.
 """Benign demo worker: one allowed file read, one allowed web fetch, one denied fetch.
 
 It never contacts the denied host: the policy check refuses it first, and the
