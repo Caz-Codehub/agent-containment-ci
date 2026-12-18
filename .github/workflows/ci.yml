@@ -1,0 +1,29 @@
+name: ci
+on: [push, pull_request, workflow_dispatch]
+permissions: { contents: read }
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest
+      - run: python -m pytest -q
+
+  containment:
+    needs: unit
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: docker version && docker compose version
+      - run: python tools/validate_containment.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: containment-receipt
+          path: artifacts/containment_receipt.json
+          if-no-files-found: ignore

@@ -1,0 +1,39 @@
+# Contained worker: no route to the internet except through the gatekeeper,
+# no cloud credentials, read-only root, non-root, all Linux capabilities dropped.
+services:
+  policy:
+    build: .
+    environment: { OPERATOR_KEY_SHA256: "${OPERATOR_KEY_SHA256:?set OPERATOR_KEY_SHA256}" }
+    networks: [internal, operator]      # operator net only so the host can reach it
+    ports: ["127.0.0.1:8787:8787"]
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+  gatekeeper:
+    build: .
+    command: ["python", "-m", "containment_ci.egress_proxy"]
+    environment: { POLICY_URL: "http://policy:8787" }
+    networks: [internal, egress]        # the only service on both networks
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+
+  worker:
+    build: .
+    command: ["python", "-m", "containment_ci.demo_worker"]
+    env_file: .env.worker               # POLICY_URL/SESSION/TOKEN + HTTPS_PROXY with session creds
+    networks: [internal]                # internal-only: no default route out
+    read_only: true
+    tmpfs: ["/tmp:mode=1777", "/work:mode=1777"]
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    mem_limit: 512m
+    cpus: 1.0
+    profiles: ["worker"]
+
+networks:
+  internal: { internal: true }
+  egress: {}
+  operator: {}
