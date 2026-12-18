@@ -120,8 +120,10 @@ def main() -> int:
         events = api("GET", f"/v1/sessions/{sid}/events", key)
         decisions = [(e.get("capability"), e.get("decision")) for e in events if e.get("source") == "policy-server"]
         detail["demo worker decisions"] = json.dumps(decisions)
+        # The approved fetch is checked twice: once by the worker's own client,
+        # then again by the gatekeeper when the connection actually goes out.
         results["demo worker: allowed work succeeds, unapproved host denied"] = run.returncode == 0 and decisions == [
-            ("fs.read", "ALLOW"), ("net.connect", "ALLOW"), ("net.connect", "DENY")]
+            ("fs.read", "ALLOW"), ("net.connect", "ALLOW"), ("net.connect", "ALLOW"), ("net.connect", "DENY")]
 
         sh(*COMPOSE, "stop", "policy", env=env)
         new_env = dict(env)
